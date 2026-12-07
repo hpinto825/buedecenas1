@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ distrito.Distrito }}{% endblock %}
+{% block content %}
+<h1>{{ distrito.Distrito }}</h1>
+<ul class="info-list">
+    <li><strong>Código:</strong> {{ distrito.CodigoDistrito }}</li>
+    <li><strong>NUTS Id:</strong> {{ distrito.NUTSId }}</li>
+</ul>
+
+<h2>Municípios do Distrito</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Município</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for m in municipios %}
+        <tr>
+            <td><a href="/municipios/{{ m.CodigoMunicipio }}">{{ m.CodigoMunicipio }}</a></td>
+            <td><a href="/municipios/{{ m.CodigoMunicipio }}">{{ m.Municipio }}</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

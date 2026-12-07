@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Áreas de Formação{% endblock %}
+{% block content %}
+<h1>Lista de Áreas de Formação</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Área de Formação</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td><a href="/areas_formacao/{{ row.CodigoArea }}">{{ row.CodigoArea }}</a></td>
+            <td><a href="/areas_formacao/{{ row.CodigoArea }}">{{ row.Area }}</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

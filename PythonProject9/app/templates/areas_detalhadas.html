@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Áreas Detalhadas{% endblock %}
+{% block content %}
+<h1>Lista de Áreas Detalhadas</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Área Detalhada</th>
+            <th>Área Específica</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td><a href="/areas_detalhadas/{{ row.CodigoAreaDetalhada }}">{{ row.CodigoAreaDetalhada }}</a></td>
+            <td><a href="/areas_detalhadas/{{ row.CodigoAreaDetalhada }}">{{ row.AreaDetalhada }}</a></td>
+            <td>{% if row.CodigoAreaEspecifica %}<a href="/areas_especificas/{{ row.CodigoAreaEspecifica }}">{{ row.AreaEspecifica }}</a>{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

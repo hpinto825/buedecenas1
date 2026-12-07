@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Pergunta 4{% endblock %}
+{% block content %}
+<h1>4 - Cursos de Matemática no regime público</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Curso</th>
+            <th>Estabelecimento</th>
+            <th>Município</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td><a href="/cursos/{{ row.CodigoCurso }}">{{ row.CodigoCurso }}</a></td>
+            <td><a href="/cursos/{{ row.CodigoCurso }}">{{ row.Curso }}</a></td>
+            <td><a href="/estabelecimentos/{{ row.CodigoEst }}">{{ row.Estabelecimento }}</a></td>
+            <td><a href="/municipios/{{ row.CodigoMunicipio }}">{{ row.Municipio }}</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

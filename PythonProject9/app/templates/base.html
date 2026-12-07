@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Base de Dados - Ensino Superior{% endblock %}</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; margin: 2rem; line-height: 1.5; color: #222; }
+        nav { margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid #ccc; }
+        nav a { text-decoration: none; color: #0056b3; font-weight: bold; }
+        h1, h2 { color: #111; }
+        table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+        th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+        th { background-color: #f4f6f8; }
+        tr:nth-child(even) { background-color: #fafafa; }
+        a { color: #0056b3; }
+        .info-list { list-style: none; padding: 0; }
+        .info-list li { margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">&larr; Voltar à Página Inicial</a>
+    </nav>
+    {% block content %}{% endblock %}
+</body>
+</html>

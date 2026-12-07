@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ area.AreaEspecifica }}{% endblock %}
+{% block content %}
+<h1>{{ area.AreaEspecifica }}</h1>
+<ul class="info-list">
+    <li><strong>Código:</strong> {{ area.CodigoAreaEspecifica }}</li>
+    <li><strong>Área de Formação:</strong> {% if area.CodigoArea %}<a href="/areas_formacao/{{ area.CodigoArea }}">{{ area.Area }}</a>{% endif %}</li>
+</ul>
+
+<h2>Áreas Detalhadas</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Área Detalhada</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ad in areas_detalhadas %}
+        <tr>
+            <td><a href="/areas_detalhadas/{{ ad.CodigoAreaDetalhada }}">{{ ad.CodigoAreaDetalhada }}</a></td>
+            <td><a href="/areas_detalhadas/{{ ad.CodigoAreaDetalhada }}">{{ ad.AreaDetalhada }}</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

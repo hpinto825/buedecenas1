@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ uo.UnidadeOrg }}{% endblock %}
+{% block content %}
+<h1>{{ uo.UnidadeOrg }}</h1>
+<ul class="info-list">
+    <li><strong>Código UO:</strong> {{ uo.CodigoUO }}</li>
+    <li><strong>Estabelecimento:</strong> {% if uo.CodigoEst %}<a href="/estabelecimentos/{{ uo.CodigoEst }}">{{ uo.Estabelecimento }}</a>{% endif %}</li>
+    <li><strong>Município:</strong> {% if uo.CodigoMunicipio %}<a href="/municipios/{{ uo.CodigoMunicipio }}">{{ uo.Municipio }}</a>{% endif %}</li>
+</ul>
+
+<h2>Cursos Lecionados</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Curso</th>
+            <th>Ciclo</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in cursos %}
+        <tr>
+            <td><a href="/cursos/{{ c.CodigoCurso }}">{{ c.CodigoCurso }}</a></td>
+            <td><a href="/cursos/{{ c.CodigoCurso }}">{{ c.Curso }}</a></td>
+            <td>{{ c.Ciclo }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

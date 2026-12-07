@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ municipio.Municipio }}{% endblock %}
+{% block content %}
+<h1>{{ municipio.Municipio }}</h1>
+<ul class="info-list">
+    <li><strong>Código:</strong> {{ municipio.CodigoMunicipio }}</li>
+    <li><strong>Distrito:</strong> {% if municipio.CodigoDistrito %}<a href="/distritos/{{ municipio.CodigoDistrito }}">{{ municipio.Distrito }}</a>{% endif %}</li>
+</ul>
+
+<h2>Unidades Orgânicas neste Município</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Unidade Orgânica</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for u in unidades %}
+        <tr>
+            <td><a href="/unidades_org/{{ u.CodigoUO }}">{{ u.CodigoUO }}</a></td>
+            <td><a href="/unidades_org/{{ u.CodigoUO }}">{{ u.UnidadeOrg }}</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

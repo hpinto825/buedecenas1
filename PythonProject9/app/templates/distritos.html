@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Distritos{% endblock %}
+{% block content %}
+<h1>Lista de Distritos</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Distrito</th>
+            <th>NUTS Id</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td><a href="/distritos/{{ row.CodigoDistrito }}">{{ row.CodigoDistrito }}</a></td>
+            <td><a href="/distritos/{{ row.CodigoDistrito }}">{{ row.Distrito }}</a></td>
+            <td>{{ row.NUTSId }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

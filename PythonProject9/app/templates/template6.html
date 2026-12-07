@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Pergunta 6{% endblock %}
+{% block content %}
+<h1>6 - Cursos de Artes e humanidades em 2019/2020</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Curso</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td><a href="/cursos/{{ row.CodigoCurso }}">{{ row.CodigoCurso }}</a></td>
+            <td><a href="/cursos/{{ row.CodigoCurso }}">{{ row.Curso }}</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
